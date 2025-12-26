@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Stories</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #0275d8;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .filter-section {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .filter-section select {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+
+    .stories-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .story-card {
+      background: white;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .story-card:hover {
+      transform: scale(1.03);
+    }
+
+    .story-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .story-content {
+      padding: 15px;
+    }
+
+    .story-content h3 {
+      margin: 0 0 10px;
+      color: #333;
+    }
+
+    .story-content p {
+      color: #555;
+      font-size: 14px;
+    }
+
+    .submit-story {
+      padding: 40px;
+      background: #e9ecef;
+      text-align: center;
+    }
+
+    .submit-story h2 {
+      margin-bottom: 20px;
+    }
+
+    .submit-story form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .submit-story input, .submit-story textarea {
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .submit-story button {
+      padding: 12px;
+      background: #0275d8;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .submit-story button:hover {
+      background: #025aa5;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌍 Traveler Tales - Share Your Experience</h1>
+  </header>
+
+  <section class="filter-section">
+    <label for="location-filter">Filter by Destination:</label>
+    <select id="location-filter" onchange="filterStories()">
+      <option value="all">All</option>
+      <option value="kandy">Kandy</option>
+      <option value="ella">Ella</option>
+      <option value="galle">Galle</option>
+      <option value="sigiriya">Sigiriya</option>
+    </select>
+  </section>
+
+  <section class="stories-container" id="stories-container">
+    <!-- Story Card 1 -->
+    <div class="story-card" data-location="kandy">
+      <img src="images (1).jpg" alt="Kandy Story">
+      <div class="story-content">
+        <h3>Tranquility in Kandy</h3>
+        <p>My visit to the Temple of the Tooth was magical. The culture and serenity were unmatched.</p>
+      </div>
+    </div>
+
+    <!-- Story Card 2 -->
+    <div class="story-card" data-location="ella">
+      <img src="images (2).jpg" alt="Ella Story">
+      <div class="story-content">
+        <h3>Ella’s Train Ride Adventure</h3>
+        <p>A scenic ride through mountains, mist, and tea plantations. A must-do for every traveler!</p>
+      </div>
+    </div>
+
+    <!-- Story Card 3 -->
+    <div class="story-card" data-location="galle">
+      <img src="images (3).jpg" alt="Galle Story">
+      <div class="story-content">
+        <h3>Evenings at Galle Fort</h3>
+        <p>Walking along the fort walls at sunset was surreal. A blend of history and sea breeze!</p>
+      </div>
+    </div>
+
+    <!-- Story Card 4 -->
+    <div class="story-card" data-location="sigiriya">
+      <img src="images (4).jpg" alt="Sigiriya Story">
+      <div class="story-content">
+        <h3>Conquering Sigiriya Rock</h3>
+        <p>Climbing the Lion Rock was an unforgettable experience—breathtaking views and ancient marvels!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="submit-story">
+    <h2>📬 Share Your Own Travel Story</h2>
+    <form id="storyForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="text" placeholder="Destination" required>
+      <textarea rows="5" placeholder="Your Story..." required></textarea>
+      <button type="submit">Submit Story</button>
+    </form>
+  </section>
+
+  <script>
+    function filterStories() {
+      const selectedLocation = document.getElementById("location-filter").value;
+      const cards = document.querySelectorAll('.story-card');
+
+      cards.forEach(card => {
+        const location = card.getAttribute('data-location');
+        if (selectedLocation === 'all' || selectedLocation === location) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    // Optional form submission logic
+    document.getElementById('storyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert("✅ Thank you! Your story has been submitted.");
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
